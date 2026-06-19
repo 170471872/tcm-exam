@@ -605,7 +605,6 @@ function startExam(){
   ALL_QS.forEach(q=>pool[q.type].push(q));
   shuffle(pool.single);shuffle(pool.multi);shuffle(pool.judge);
   qs=pool.single.slice(0,60).concat(pool.multi.slice(0,20)).concat(pool.judge.slice(0,20));
-  shuffle(qs);
   mode="exam";ix=0;ans={};st={};done=false;t0=Date.now();
   showScreen("exam");buildBtnBar();renderQ();buildNav();startTimer();
 }
@@ -693,7 +692,7 @@ function renderQ(){
     else if(cls.includes("wrong"))boxChar="✘";
     else if(cls.includes("selected"))boxChar="✔";
     const showLabel=(q.type==="judge")?"":esc(dispLabel);
-    html+='<div class="'+cls+'" data-label="'+esc(dispLabel)+'"'
+    html+='<div class="'+cls+'" data-label="'+esc(dispLabel)+'">'
       +'<div class="opt-box">'+boxChar+'</div>'
       +'<span class="opt-label">'+showLabel+'</span>'
       +'<span class="opt-text">'+esc(dispText)+'</span>'
@@ -705,7 +704,7 @@ function renderQ(){
   });
   const hint=$("hint-area");
   hint.className="";hint.style.display="none";
-  if(done&&mode!=="study"){
+  if(mode!=="study"&&(done||userAns!==undefined)){
     if(isWrong){
       let correctDisp=correctAns;
       if(q.type==="judge")correctDisp=(correctAns==="对")?"正确":"错误";
