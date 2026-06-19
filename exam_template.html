@@ -272,13 +272,16 @@ function renderQ(){
     else if(cls.includes("wrong"))boxChar="✘";
     else if(cls.includes("selected"))boxChar="✔";
     const showLabel=(q.type==="judge")?"":esc(dispLabel);
-    html+='<div class="'+cls+'" data-label="'+esc(dispLabel)+'" onclick="optClick(this,\\''+esc(dispLabel).replace(/'/g,"\\\\'")+'\\')">'
+    html+='<div class="'+cls+'" data-label="'+esc(dispLabel)+'"'
       +'<div class="opt-box">'+boxChar+'</div>'
       +'<span class="opt-label">'+showLabel+'</span>'
       +'<span class="opt-text">'+esc(dispText)+'</span>'
       +'</div>';
   });
   body.innerHTML=html;
+  body.querySelectorAll(".opt-item").forEach(function(el){
+    el.addEventListener("click",function(){optClick(this,el.dataset.label);});
+  });
   const hint=$("hint-area");
   hint.className="";hint.style.display="none";
   if(done&&mode!=="study"){
