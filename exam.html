@@ -735,7 +735,7 @@ function optClick(el,label){
   if(mode==="study")return;
   const q=qs[ix];
   if(st[ix]!==undefined) delete st[ix];
-  if(q.type==="multi"){
+  if(q.type=="multi"){
     let cur=ans[ix]||"";
     if(cur.includes(label))cur=cur.replace(label,"");
     else cur+=label;
@@ -749,6 +749,7 @@ function optClick(el,label){
     else ans[ix]=label;
   }
   renderQ();
+  updateNav();
 }
 
 // ===== NAV =====
