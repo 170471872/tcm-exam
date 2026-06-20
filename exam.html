@@ -734,7 +734,8 @@ function optClick(el,label){
   if(done&&mode!=="study")return;
   if(mode==="study")return;
   const q=qs[ix];
-  if(st[ix]!==undefined) delete st[ix];
+  // Once judged, answer changes are locked - no re-judging
+  if(st[ix]!==undefined) return;
   if(q.type=="multi"){
     let cur=ans[ix]||"";
     if(cur.includes(label))cur=cur.replace(label,"");
